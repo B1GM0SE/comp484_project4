@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSUN Campus Map Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="quiz-panel">
+      <h1>CSUN Campus Map Quiz</h1>
+      <p id="instructions">Double-click the map where you think the requested location is.</p>
+      <p class="question-label">Current location:</p>
+      <h2 id="location-name">Loading...</h2>
+      <p id="feedback" aria-live="polite"></p>
+      <p id="progress">Question 1 of 5</p>
+      <button id="restart-button" type="button" hidden>Start Over</button>
+    </section>
+
+    <div id="map" aria-label="Interactive CSUN campus map"></div>
+  </main>
+
+  <script src="script.js"></script>
+  <!-- Replace YOUR_API_KEY with your own Google Maps JavaScript API key. -->
+  <script async defer
+    src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap">
+  </script>
+</body>
+</html>
