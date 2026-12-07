@@ -1,33 +1,59 @@
 // CSUN campus center. The map stays fixed so the quiz uses the same view.
 const campusCenter = { lat: 34.2396, lng: -118.5283 };
 
-// Matadome [RE140]—F5 is the required assigned location.
-// The other four locations can be changed to the locations you choose.
+// Matadome [RE140]—F5 is my required location.
+//Stores the five CSUN locations for the quiz.
+//Each location includes a center point and boundary.
 const locations = [
   {
     name: "Matadome [RE140]—F5",
-    center: { lat: 34.2395, lng: -118.5268 },
-    bounds: { north: 34.2400, south: 34.2390, east: -118.5262, west: -118.5274 }
+    center: { lat: 34.241837, lng: -118.526264 },
+    bounds: {
+      north: 34.242232,
+      south: 34.241925,
+      east: -118.525617,
+      west: -118.526171
+    }
   },
   {
-    name: "Bayramian Hall [BH]—C4",
-    center: { lat: 34.2405, lng: -118.5305 },
-    bounds: { north: 34.2410, south: 34.2400, east: -118.5299, west: -118.5311 }
+    name: "Jacaranda Hall—E5",
+    center: { lat: 34.241607, lng: -118.528512 },
+    bounds: {
+      north: 34.242148,
+      south: 34.241013,
+      east: -118.527825,
+      west: -118.529537
+    }
   },
   {
-    name: "Jacaranda Hall [JD]—E5",
-    center: { lat: 34.2394, lng: -118.5292 },
-    bounds: { north: 34.2399, south: 34.2389, east: -118.5286, west: -118.5298 }
+    name: "University Library—D4",
+    center: { lat: 34.240117, lng: -118.529327 },
+    bounds: {
+      north: 34.240383,
+      south: 34.239522,
+      east: -118.528608,
+      west: -118.530035
+    }
   },
   {
-    name: "Cypress Hall [CY]—D1",
-    center: { lat: 34.2369, lng: -118.5290 },
-    bounds: { north: 34.2374, south: 34.2364, east: -118.5284, west: -118.5296 }
+    name: "Bayramian Hall—C4",
+    center: { lat: 34.240520, lng: -118.530906 },
+    bounds: {
+      north: 34.240689,
+      south: 34.239846,
+      east: -118.530184,
+      west: -118.531442
+    }
   },
   {
-    name: "University Student Union [USU]—F4",
-    center: { lat: 34.2381, lng: -118.5280 },
-    bounds: { north: 34.2386, south: 34.2376, east: -118.5274, west: -118.5286 }
+    name: "Live Oak Hall—E3",
+    center: { lat: 34.238371, lng: -118.528227 },
+    bounds: {
+      north: 34.238427,
+      south: 34.238161,
+      east: -118.527670,
+      west: -118.528784
+    }
   }
 ];
 
@@ -38,22 +64,41 @@ let answerSubmitted = false;
 let targetRectangle;
 
 function initMap() {
+  // create the map inside the HTML element with the ID "map".
   map = new google.maps.Map(document.getElementById("map"), {
+    //sets the starting point as the CSUN campus center.
     center: campusCenter,
-    zoom: 16,
-    mapTypeId: "roadmap",
+    //starting zoome so campus is visible
+    zoom: 16.5,
+    //hybrid combines satellite imagery with map layout
+    mapTypeId: "hybrid",
+    // prevent the user from moving or zooming the map.
     gestureHandling: "none",
     draggable: false,
     scrollwheel: false,
     disableDoubleClickZoom: true,
+    //hides the map controls.
     zoomControl: false,
     streetViewControl: false,
     mapTypeControl: false,
-    fullscreenControl: false
+    fullscreenControl: false,
+    //removes the labels and icons so its easier to see the buildings.
+    styles: [
+    {
+      elementType: "labels.text",
+      stylers: [{ visibility: "off" }]
+    },
+    {
+      elementType: "labels.icon",
+      stylers: [{ visibility: "off" }]
+    }
+  ]
   });
-
+  // Add a double-click event listener to the map to check the answer when the user clicks on the map.
   map.addListener("dblclick", (event) => checkAnswer(event.latLng));
+  //connect the restart button to the restartQuiz function.
   document.getElementById("restart-button").addEventListener("click", restartQuiz);
+  //display the first location question.
   showQuestion();
 }
 
@@ -70,7 +115,7 @@ function showQuestion() {
     targetRectangle = null;
   }
 }
-
+//Compares the clicked location to the target location and provides feedback to the user.
 function checkAnswer(clickedLocation) {
   if (answerSubmitted) return;
   answerSubmitted = true;
@@ -91,7 +136,8 @@ function checkAnswer(clickedLocation) {
   drawTarget(correct);
   setTimeout(nextQuestion, 1400);
 }
-
+//Draws a rectangle around the target location to show the user where the correct location is.
+//Green if user was correct, red if incorrect.
 function drawTarget(correct) {
   const target = locations[currentQuestion];
   targetRectangle = new google.maps.Rectangle({
@@ -110,7 +156,7 @@ function setFeedback(message, className) {
   feedback.textContent = message;
   feedback.className = className;
 }
-
+//moves to the next location or shows final score after all 5 questions are answered.
 function nextQuestion() {
   currentQuestion++;
   if (currentQuestion === locations.length) {
@@ -130,3 +176,4 @@ function restartQuiz() {
   document.getElementById("restart-button").hidden = true;
   showQuestion();
 }
+
